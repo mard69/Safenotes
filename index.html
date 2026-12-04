@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SafeNotes: locked notes, no login.">
+<title>SafeNotes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+    <h1>SafeNotes</h1>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- LANDING: one box, one code -->
+  <section id="landingPanel" class="panel" aria-label="Open notes">
+    <p class="landing-text">Enter a new or used code now to open, encrypt and save notes with.</p>
+    <label class="field">
+      <span class="label-text">Code</span>
+      <input id="codeInput" type="password" autocomplete="off" spellcheck="false" placeholder="e.g. whati'mhavingfordinnertonight33344456">
+    </label>
+    <div class="actions">
+      <button id="openBtn" class="btn run" type="button">Open</button>
+      <button id="showCodeBtn" class="btn ghost small" type="button" aria-pressed="false">Show</button>
+    </div>
+    <p class="hint">Forgot the code = notes lost.</p>
+    <p id="landingStatus" class="status" role="status" tabindex="-1"></p>
+  </section>
+
+  <!-- NOTES SPACE -->
+  <section id="notesPanel" class="panel" hidden aria-label="Notes">
+    <div class="notes-head">
+      <h2>Notes</h2>
+      <button id="lockBtn" class="btn ghost small" type="button">Lock</button>
+    </div>
+
+    <ul id="notesList" class="notes-list"></ul>
+    <p id="notesEmpty" class="hint">No notes yet. Write one below.</p>
+
+    <label class="field">
+      <span class="label-text">Note</span>
+      <textarea id="noteBody" rows="12" spellcheck="true" placeholder="Write here…"></textarea>
+    </label>
+
+    <div class="actions">
+      <button id="saveBtn" class="btn run" type="button">Save</button>
+      <button id="newNoteBtn" class="btn" type="button">New note</button>
+    </div>
+    <p id="saveStatus" class="status" role="status" tabindex="-1"></p>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

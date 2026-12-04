@@ -1,0 +1,198 @@
+/* SafeNotes v3 — white theme, three-layer tokens (design-system):
+   primitive -> semantic -> component. No raw hex in components.
+   White background, near-black text, one lime accent #C8FF00 on the
+   Open / Save buttons only. Light grey borders. Motion: CSS
+   transitions only, transform/opacity, 120ms press / 220ms panel. */
+:root {
+  --white: #ffffff;
+  --ink-900: #111111;
+  --ink-600: #555555;
+  --ink-400: #8a8a8a;
+  --grey-100: #fafafa;
+  --grey-200: #f0f0f0;
+  --line-300: #e3e3e3;
+  --line-500: #d0d0d0;
+  --lime-500: #c8ff00;
+  --danger-600: #d92d20;
+
+  --color-accent: var(--lime-500);
+  --color-on-accent: var(--ink-900);
+  --color-bg: var(--white);
+  --color-surface: var(--grey-100);
+  --color-input-bg: var(--white);
+  --color-text: var(--ink-900);
+  --color-muted: var(--ink-600);
+  --color-placeholder: var(--ink-400);
+  --color-border: var(--line-300);
+  --color-border-strong: var(--line-500);
+  --color-danger: var(--danger-600);
+
+  --btn-bg: var(--color-bg);
+  --btn-ink: var(--color-text);
+  --btn-primary-bg: var(--color-accent);
+  --btn-primary-ink: var(--color-on-accent);
+  --input-bg: var(--color-input-bg);
+  --panel-bg: var(--color-bg);
+
+  --font-display: "Archivo", sans-serif;
+  --font-body: "Archivo", system-ui, -apple-system, sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, monospace;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-press: 120ms;
+  --dur-panel: 220ms;
+}
+* { box-sizing: border-box; }
+html { background: var(--color-bg); }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+}
+::selection { background: var(--color-accent); color: var(--color-on-accent); }
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--color-border);
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-radius: 8px;
+}
+.brand h1 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 30px;
+  line-height: 1;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.wrap { max-width: 860px; margin: 0 auto; padding: 28px 20px 40px; }
+.panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+.panel.anim { animation: panel-in var(--dur-panel) var(--ease-out); }
+@keyframes panel-in { from { opacity: 0; } to { opacity: 1; } }
+.panel h2 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 26px;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+.landing-text { font-size: 19px; margin: 0 0 18px; }
+
+.field { display: block; margin-bottom: 16px; }
+.label-text { display: block; font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+input[type="text"], input[type="password"], textarea {
+  width: 100%;
+  background: var(--input-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  padding: 13px 14px;
+  font: inherit;
+  font-size: 16px;
+}
+textarea { min-height: 260px; resize: vertical; line-height: 1.6; }
+input:focus, textarea:focus {
+  outline: 2px solid var(--color-text);
+  outline-offset: 1px;
+  border-color: var(--color-text);
+}
+input::placeholder, textarea::placeholder { color: var(--color-placeholder); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.btn {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 16px;
+  min-height: 44px;
+  padding: 13px 22px;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-press) var(--ease-out);
+}
+.btn.run {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
+  border-color: var(--btn-primary-bg);
+}
+.btn.run:disabled { opacity: 0.55; cursor: wait; }
+.btn.ghost { background: transparent; }
+.btn.small { padding: 10px 14px; font-size: 14px; }
+.btn:active { transform: translateY(1px); }
+
+.status { min-height: 24px; margin: 14px 0 0; font-weight: 600; }
+.status:focus { outline: none; }
+.status.error { color: var(--color-danger); }
+.hint { color: var(--color-muted); font-size: 15px; margin: 10px 0 0; }
+
+.notes-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.notes-list { list-style: none; margin: 0 0 16px; padding: 0; }
+.notes-list li { border-bottom: 1px solid var(--color-border); }
+.notes-list button.open-note {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  padding: 12px 4px;
+  min-height: 44px;
+}
+.notes-list button.open-note.active { background: var(--color-surface); }
+.notes-list .note-date { display: block; font-weight: 400; font-size: 13px; color: var(--color-muted); }
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { border-color: var(--color-text); }
+  .notes-list button.open-note:hover { text-decoration: underline; }
+}
+
+@media (max-width: 640px) {
+  .topbar { padding: 14px 16px; }
+  .brand h1 { font-size: 26px; }
+  .logo-mark { width: 40px; height: 40px; }
+  .wrap { padding: 20px 14px 32px; }
+  .panel { padding: 18px; }
+  .panel h2 { font-size: 22px; }
+  .btn { width: 100%; }
+  .actions .btn { flex: 1 1 100%; }
+  textarea { min-height: 220px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel.anim { animation-duration: 1ms; }
+  .btn { transition-duration: 1ms; }
+  .btn:active { transform: none; }
+}
